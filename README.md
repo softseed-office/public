@@ -8,6 +8,7 @@ GitHub Pages 로 내보내는 정적 페이지. 앱과 App Store·Play 가 읽�
 | [`a-thought/`](a-thought/) | 어떤 문장 / A Thought — 개인정보처리방침·지원 (한·영·일) | https://softseed-office.github.io/public/a-thought/ |
 | [`aomo/`](aomo/) | AOMO — 이용약관·개인정보처리방침 (한·영) | https://softseed-office.github.io/public/aomo/ |
 | [`geulk/`](geulk/) | 긁 — 이용약관·개인정보처리방침 (한·영·일) | https://softseed-office.github.io/public/geulk/privacy.html |
+| [`merry-wish-tree/`](merry-wish-tree/) | Merry Wish Tree — 이용약관·개인정보처리방침 (한·영) | [이용약관 KO](https://softseed-office.github.io/public/merry-wish-tree/terms.html) · [EN](https://softseed-office.github.io/public/merry-wish-tree/terms-en.html) / [개인정보처리방침 KO](https://softseed-office.github.io/public/merry-wish-tree/privacy.html) · [EN](https://softseed-office.github.io/public/merry-wish-tree/privacy-en.html) |
 | [`piano-checker/`](piano-checker/) | 피아노 체커 / Piano Checker — 개인정보처리방침·지원 (한) | https://softseed-office.github.io/public/piano-checker/privacy.html |
 | [`spinningtop/`](spinningtop/) | 팽이치기 / Top Spinning — 이용약관·개인정보처리방침 (한·영·일) | https://softseed-office.github.io/public/spinningtop/privacy.html |
 
