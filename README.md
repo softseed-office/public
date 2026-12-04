@@ -12,5 +12,23 @@ GitHub Pages 로 내보내는 정적 페이지. 앱과 App Store·Play 가 읽�
 | [`piano-checker/`](piano-checker/) | 피아노 체커 / Piano Checker — 개인정보처리방침·지원 (한) | https://softseed-office.github.io/public/piano-checker/privacy.html |
 | [`spinningtop/`](spinningtop/) | 팽이치기 / Top Spinning — 이용약관·개인정보처리방침 (한·영·일) | https://softseed-office.github.io/public/spinningtop/privacy.html |
 
+## 회사 앱 소개 페이지 — 카드 순서
+
+열 때마다 앱 카드 순서가 섞인다. 주소에 `?top=숫자` 를 달면 그 카드가 맨 위에 오고 나머지만 섞인다.
+
+| 주소 | 맨 위 카드 |
+|---|---|
+| https://softseed-office.github.io/public/ | 랜덤 |
+| https://softseed-office.github.io/public/?top=1 | 어떤 문장 |
+| https://softseed-office.github.io/public/?top=2 | 긁 |
+| https://softseed-office.github.io/public/?top=3 | 팽이치기 |
+
+- 숫자는 `index.html` 에 카드가 적힌 순서다 — 카드를 더하거나 빼면 번호가 바뀌니 이 표도 고친다.
+- 숫자가 없거나 범위를 벗어나면(`0`, `9`, 글자) 전부 섞는다.
+- 캠페인 꼬리표와 함께 쓸 수 있다 — `?top=3&from=threads`.
+- 링크 미리보기(제목·이미지 `og.png`)는 `?top=` 과 상관없이 같다.
+
+## 배포
+
 - `main` 에 머지하면 바로 배포된다. `.nojekyll` 로 Jekyll 처리를 끈다.
 - 앱이 주소를 코드에 갖고 있다 — 폴더·파일 이름을 바꾸지 않는다.
