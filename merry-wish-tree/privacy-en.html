@@ -11,10 +11,10 @@
   <nav class="lang" aria-label="Language"><a href="privacy.html" lang="ko">한국어</a></nav>
 <article>
 <h1>Merry Wish Tree Privacy Policy</h1>
-<p>Effective date: 2026-12-01</p>
+<p>Effective date: 2026-12-04</p>
 <p>SOFTSEED Inc. (the “Company”) operates Merry Wish Tree. We protect personal information and respect users&#x27; rights in accordance with applicable law, including the Korean Personal Information Protection Act (PIPA).</p>
 <h2>1. Purposes of processing</h2>
-<p>We process personal information as necessary to provide the Service and manage participation; register, display and verify ownership of wishes and ornaments; enforce participation limits and prevent duplicate registrations; maintain a safe content environment; prevent abuse and unauthorized access; handle inquiries, reports and privacy requests; maintain reliability and recover from failures; and fulfill legal privacy obligations.</p>
+<p>We process personal information as necessary to provide the Service and manage participation; register, display and verify ownership of wishes and ornaments; enforce participation limits and participant-specific deadlines and prevent duplicate registrations; maintain a safe content environment; prevent abuse and unauthorized access; handle inquiries, reports and privacy requests; maintain reliability and recover from failures; and fulfill legal privacy obligations.</p>
 <p>We do not sell users&#x27; personal information or use it to create individualized advertising or marketing profiles.</p>
 <h2>2. Personal information and grounds for processing</h2>
 <p>No account is required. Real names, email addresses, phone numbers and dates of birth are not required in ordinary participation. We use internally generated identifiers and browser session information to recognize participation records.</p>
@@ -26,7 +26,7 @@
 <tr><td>First participation</td><td>Internal owner identifier, session information, age self-confirmation, terms version, acceptance time and language</td><td>Contract formation and performance (4)</td></tr>
 <tr><td>Wish registration</td><td>Name or nickname, message, visibility, registration time, decoration choices and tree location</td><td>Requested registration, storage and viewing (4); see Sections 3 and 9</td></tr>
 <tr><td>Ornament registration</td><td>Ornament type, tree location, registration time, owner identifier</td><td>Contract performance (4)</td></tr>
-<tr><td>Participation management</td><td>Counts, request identifiers, outcomes, request fingerprints and duplicate-prevention records</td><td>Contract performance (4)</td></tr>
+<tr><td>Participation management</td><td>Counts, request identifiers, outcomes, request fingerprints, duplicate-prevention records, retained time zone identifier, time zone determination method and time, daily allowance transition date and time, and participant-specific deadline</td><td>Contract performance (4)</td></tr>
 <tr><td>Security checks</td><td>Verification information, verification times and request-limit records</td><td>Safe service delivery and abuse prevention (4, 6)</td></tr>
 <tr><td>Content checks</td><td>Name or nickname, public wish message and necessary outcome, error and time records</td><td>Safe registration service (4); see Section 4</td></tr>
 <tr><td>Reports</td><td>Internal reporter identifier, reported item, selected reason and handling records</td><td>Report handling and user protection (4 or 6)</td></tr>
@@ -37,6 +37,7 @@
 </tbody></table></div>
 <p>Information is provided when users write, choose, submit or contact us. Session information, technical connection information and processing records may also be generated during use.</p>
 <p>Cloudflare processes general visitors&#x27; IP addresses and browser information to provide and secure the Service. We do not separately store them in our participation-record database. Administrator access IPs, times and work-related records are maintained separately.</p>
+<p>During participation preparation, we obtain a time zone identifier supplied in Cloudflare request information, link it to the internal owner identifier and store it to apply daily limits and participation deadlines. If it is unavailable or invalid, we store Asia/Seoul. We retain that time zone for the season without updating it for subsequent travel, VPN use or device setting changes. We do not request GPS permission or use a separate location lookup service. The stored time zone identifier is distinct from the raw IP addresses described above. We also retain the determination method and time, allowance transition information and the participant-specific deadline.</p>
 <p>Acceptance of the Terms establishes the service agreement and is not blanket consent to processing that separately requires consent by law.</p>
 <h2>3. Visibility of wishes and sensitive information</h2>
 <p>Wish messages are private by default. You may choose whether to make the message public when registering a wish. Names or nicknames may be displayed to other visitors even when the message is private.</p>
@@ -66,14 +67,16 @@
 <p>We do not separately keep the raw model response, category flags and scores, or rejected names and messages for review. Depending on the processing stage, minimal final status, error and time records may remain for duplicate prevention and outcome verification.</p>
 <p>You may request an explanation or operator review via the contact in Section 15. Where the legal requirements apply, you may also exercise rights relating to automated decisions, including refusal. We use the applicable criteria and procedures and available records to take appropriate action. We may not be able to reconstruct a past decision fully because detailed scores and field-specific results are not separately stored.</p>
 <h2>5. Retention and destruction periods</h2>
-<p>Personal participation records are retained for the 2026 season and the subsequent personal viewing period. New participation and the shared tree are scheduled to end at 9:00 p.m. KST on December 26, 2026. The personal viewing period lasts through January 7, 2027, and ends at 12:00 a.m. KST on January 8, 2027.</p>
+<p>Personal participation records are retained for the 2026 season and the subsequent personal viewing period.</p>
+<p>New wish and ornament registrations for the 2026 season end at 12:00 a.m. on December 26, 2026 in the time zone retained by the Service for the participant, and in all cases no later than the common deadline of 9:00 p.m. KST on December 26, 2026. Viewing the shared tree remains scheduled to end at that common deadline.</p>
+<p>The personal viewing period lasts through January 7, 2027, and ends at 12:00 a.m. KST on January 8, 2027.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead>
 <tr><th scope="col">Information</th><th scope="col">Retention and destruction</th></tr>
 </thead><tbody>
 <tr><td>Wishes and ornaments</td><td>Destroy after the personal viewing period</td></tr>
 <tr><td>Owner and session information</td><td>Destroy after the personal viewing period</td></tr>
 <tr><td>Eligibility and terms acceptance records</td><td>Destroy at final season data destruction</td></tr>
-<tr><td>Participation counts and duplicate-prevention records</td><td>Destroy at final season data destruction</td></tr>
+<tr><td>Participation counts, duplicate-prevention records, retained time zone, determination method and time, allowance transition information and participant-specific deadline</td><td>Destroy at final season data destruction</td></tr>
 <tr><td>Company security verification records</td><td>While needed for security; remaining records destroyed at final season data destruction</td></tr>
 <tr><td>Reports</td><td>Destroy at final season data destruction unless another lawful retention basis applies</td></tr>
 <tr><td>Inquiry and privacy request records</td><td>Destroy without delay after handling and necessary follow-up; retain separately only as needed under a lawful legal-retention or ongoing-dispute basis</td></tr>
@@ -111,7 +114,7 @@
 <ul>
 <li>Recipient: Cloudflare, Inc. (dpo@cloudflare.com)</li>
 <li>Countries: see <strong>Cloudflare possible processing locations</strong> below. Our operational D1 databases are placed in Asia Pacific, without read replication or a jurisdiction restriction. Requests may be processed across the global network.</li>
-<li>Information: connection-related technical information, wishes and ornaments, owner and session information, participation management, reports and security information, administrator authentication and action/access records, privacy request verification records and other information necessary for the entrusted functions.</li>
+<li>Information: connection-related technical information, wishes and ornaments, owner and session information, participation management (including retained time zone, determination method and time, allowance transition information and participant-specific deadline), reports and security information, administrator authentication and action/access records, privacy request verification records and other information necessary for the entrusted functions.</li>
 <li>Purpose: hosting, storage, security, administrator access protection and recovery.</li>
 <li>Timing and method: encrypted network communications during service access, use and administrator operations.</li>
 <li>Retention and use: Service data follows Section 5 and recovery history follows Section 6. Provider security and access records follow applicable feature retention policies and the period necessary for service and security purposes. Under the Free domain plan we use, official documentation provides 31 days of Security Events and Security Analytics history; Zero Trust Free Access logs are retained for 24 hours and the provider’s administrator logs for 18 months. These periods are distinct from our own administrator-record retention. Return or deletion upon contract or service termination follows the applicable data processing agreement and law.</li>
@@ -237,7 +240,7 @@
 <h2>16. Policy changes</h2>
 <p>We may revise this Privacy Policy to reflect changes in law, Service features or processing practices. We announce the effective date and material changes through the Service and obtain separate consent when required by law.</p>
 </article>
-<footer><a href="terms-en.html">Terms of Service</a> · Merry Wish Tree · v5</footer>
+<footer><a href="terms-en.html">Terms of Service</a> · <a href="versions/v5/privacy-en.html">Previous v5 version</a> · Merry Wish Tree · v6</footer>
 </main>
 </body>
 </html>
