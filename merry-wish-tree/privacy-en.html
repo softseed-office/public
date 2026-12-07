@@ -11,10 +11,10 @@
   <nav class="lang" aria-label="Language"><a href="privacy.html" lang="ko">한국어</a></nav>
 <article>
 <h1>Merry Wish Tree Privacy Policy</h1>
-<p>Effective date: 2026-12-04</p>
+<p>Effective date: 2026-12-08</p>
 <p>SOFTSEED Inc. (the “Company”) operates Merry Wish Tree. We protect personal information and respect users&#x27; rights in accordance with applicable law, including the Korean Personal Information Protection Act (PIPA).</p>
 <h2>1. Purposes of processing</h2>
-<p>We process personal information as necessary to provide the Service and manage participation; register, display and verify ownership of wishes and ornaments; enforce participation limits and participant-specific deadlines and prevent duplicate registrations; maintain a safe content environment; prevent abuse and unauthorized access; handle inquiries, reports and privacy requests; maintain reliability and recover from failures; and fulfill legal privacy obligations.</p>
+<p>We process personal information as necessary to provide the Service and manage participation; register, display and verify ownership of wishes and ornaments; store, total and display encouragement; enforce participation limits and participant-specific deadlines and prevent duplicate registrations; maintain a safe content environment; prevent abuse and unauthorized access; handle inquiries, reports and privacy requests; maintain reliability and recover from failures; and fulfill legal privacy obligations.</p>
 <p>We do not sell users&#x27; personal information or use it to create individualized advertising or marketing profiles.</p>
 <h2>2. Personal information and grounds for processing</h2>
 <p>No account is required. Real names, email addresses, phone numbers and dates of birth are not required in ordinary participation. We use internally generated identifiers and browser session information to recognize participation records.</p>
@@ -23,9 +23,10 @@
 <tr><th scope="col">Activity</th><th scope="col">Information processed</th><th scope="col">Grounds</th></tr>
 </thead><tbody>
 <tr><td>Access</td><td>IP address, browser and connection-related technical information</td><td>Requested service and security (4, 6)</td></tr>
-<tr><td>First participation</td><td>Internal owner identifier, session information, age self-confirmation, terms version, acceptance time and language</td><td>Contract formation and performance (4)</td></tr>
+<tr><td>First participation</td><td>Internal owner identifier, session information, age self-confirmation, how eligibility was confirmed and the Terms accepted (confirmation step, or registering after the notice was shown), terms version, acceptance time and language. If you only send encouragement, only the internal owner identifier and session information are processed</td><td>Contract formation and performance (4)</td></tr>
 <tr><td>Wish registration</td><td>Name or nickname, message, visibility, registration time, decoration choices and tree location</td><td>Requested registration, storage and viewing (4); see Sections 3 and 9</td></tr>
 <tr><td>Ornament registration</td><td>Ornament type, tree location, registration time, owner identifier</td><td>Contract performance (4)</td></tr>
+<tr><td>Encouragement</td><td>Owner identifier of the person sending encouragement, a reference to the target wish, number of hearts, request batch identifier, processing time, duplicate-prevention records, rate-limit records, daily counts used to apply the daily limits (overall and per target), and the per-wish encouragement total. In records linked to the sender, the target reference is stored as a transformed value that does not reveal the original identifier</td><td>Providing the encouragement feature requested by the user (4); legitimate interests in preventing abuse (6)</td></tr>
 <tr><td>Participation management</td><td>Counts, request identifiers, outcomes, request fingerprints, duplicate-prevention records, retained time zone identifier, time zone determination method and time, daily allowance transition date and time, and participant-specific deadline</td><td>Contract performance (4)</td></tr>
 <tr><td>Security checks</td><td>Verification information, verification times and request-limit records</td><td>Safe service delivery and abuse prevention (4, 6)</td></tr>
 <tr><td>Content checks</td><td>Name or nickname, public wish message and necessary outcome, error and time records</td><td>Safe registration service (4); see Section 4</td></tr>
@@ -69,11 +70,14 @@
 <h2>5. Retention and destruction periods</h2>
 <p>Personal participation records are retained for the 2026 season and the subsequent personal viewing period.</p>
 <p>New wish and ornament registrations for the 2026 season end at 12:00 a.m. on December 26, 2026 in the time zone retained by the Service for the participant, and in all cases no later than the common deadline of 9:00 p.m. KST on December 26, 2026. Viewing the shared tree remains scheduled to end at that common deadline.</p>
+<p>Encouragement ends at 9:00 p.m. KST on December 26, 2026.</p>
 <p>The personal viewing period lasts through January 7, 2027, and ends at 12:00 a.m. KST on January 8, 2027.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead>
 <tr><th scope="col">Information</th><th scope="col">Retention and destruction</th></tr>
 </thead><tbody>
 <tr><td>Wishes and ornaments</td><td>Destroy after the personal viewing period</td></tr>
+<tr><td>Per-wish encouragement totals</td><td>Destroy after the personal viewing period. Deleted together with the wish if the wish is deleted</td></tr>
+<tr><td>Encouragement processing records (sender&#x27;s owner identifier, target reference, number of hearts, request batch identifier, processing time) and rate-limit records</td><td>Encouragement processing records are needed to prevent duplicate storage, so they are kept even after the target wish is deleted and destroyed at final season data destruction. Daily counts are deleted by a periodic cleanup about 24 hours after their limit period ends, and rate-limit records about 24 hours after last use; actual deletion may be later depending on the cleanup cycle</td></tr>
 <tr><td>Owner and session information</td><td>Destroy after the personal viewing period</td></tr>
 <tr><td>Eligibility and terms acceptance records</td><td>Destroy at final season data destruction</td></tr>
 <tr><td>Participation counts, duplicate-prevention records, retained time zone, determination method and time, allowance transition information and participant-specific deadline</td><td>Destroy at final season data destruction</td></tr>
@@ -114,7 +118,7 @@
 <ul>
 <li>Recipient: Cloudflare, Inc. (dpo@cloudflare.com)</li>
 <li>Countries: see <strong>Cloudflare possible processing locations</strong> below. Our operational D1 databases are placed in Asia Pacific, without read replication or a jurisdiction restriction. Requests may be processed across the global network.</li>
-<li>Information: connection-related technical information, wishes and ornaments, owner and session information, participation management (including retained time zone, determination method and time, allowance transition information and participant-specific deadline), reports and security information, administrator authentication and action/access records, privacy request verification records and other information necessary for the entrusted functions.</li>
+<li>Information: connection-related technical information, wishes and ornaments, encouragement records, owner and session information, participation management (including retained time zone, determination method and time, allowance transition information and participant-specific deadline), reports and security information, administrator authentication and action/access records, privacy request verification records and other information necessary for the entrusted functions.</li>
 <li>Purpose: hosting, storage, security, administrator access protection and recovery.</li>
 <li>Timing and method: encrypted network communications during service access, use and administrator operations.</li>
 <li>Retention and use: Service data follows Section 5 and recovery history follows Section 6. Provider security and access records follow applicable feature retention policies and the period necessary for service and security purposes. Under the Free domain plan we use, official documentation provides 31 days of Security Events and Security Analytics history; Zero Trust Free Access logs are retained for 24 hours and the provider’s administrator logs for 18 months. These periods are distinct from our own administrator-record retention. Return or deletion upon contract or service termination follows the applicable data processing agreement and law.</li>
@@ -195,6 +199,7 @@
 <p>The Service allows users to share their own wishes with other visitors. Wish messages are private by default and may be read by other visitors during the shared tree period if the user chooses to make them public. Names or nicknames may be displayed even when messages are private.</p>
 <p>Before registration we explain the visibility choices and possible exposure of personal information, and display wishes according to those choices. Use a nickname rather than a real name and avoid identifying or sensitive personal information about yourself or others.</p>
 <p>Other visitors may capture or save public wishes elsewhere. We take measures required by law but cannot guarantee retrieval of copies saved by other people. We do not sell personal information or disclose it to third parties for separate advertising or marketing. Other disclosures take place only where permitted by law or with the necessary consent.</p>
+<p>The encouragement count a wish has received may be shown to visitors who can view that wish&#x27;s card, whether or not its message is public. For a hidden wish, and after viewing of the shared tree ends, the count is shown only to the wish&#x27;s author. Who sent encouragement, and individual encouragement records, are not disclosed to the wish&#x27;s author or to other visitors. Encouragement contains no text entered by the user, and encouragement records are not sent to the external content-checking service (OpenAI).</p>
 <h2>10. Cookies and browser storage</h2>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Table"><table><thead>
 <tr><th scope="col">Cookie</th><th scope="col">Purpose</th><th scope="col">Expiry</th></tr>
@@ -203,6 +208,7 @@
 <tr><td><code>__Host-tree_reporter</code></td><td>Distinguish reporters and prevent duplicate or abusive reports</td><td>End of personal viewing period</td></tr>
 </tbody></table></div>
 <p>Your selected language is kept in browser local storage until you delete it. Draft wishes are processed in page memory and are not separately stored in persistent browser storage.</p>
+<p>Encouragement requests that have not yet been sent to the server, or that were sent but whose result could not be confirmed, may be kept temporarily in browser storage (IndexedDB) for up to 24 hours so they can be sent again or their result checked. They contain a request identifier, the target wish identifier, the number of hearts and creation and expiry times, and do not contain wish messages, names, cookies or security-check tokens. They are removed once the result is confirmed or encouragement ends, and expired requests are cleared the next time you visit the Service. On a device you do not return to, you can remove them by deleting the site data in your browser.</p>
 <p>We do not introduce advertising tracking cookies or individual behavior analytics SDKs. Cloudflare may use additional cookies needed for service security. Pre-clearance is disabled in our participation/reporting Turnstile widget. Separate Cloudflare security challenges may issue cookies to maintain verified status. See <a href="https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/">Cloudflare cookie information</a>.</p>
 <p>You may block or delete cookies in your browser, but doing so may prevent access to existing participation records or limit features. Deleting site data can also remove stored language settings.</p>
 <h2>11. Wish cards and participation keepsake photos</h2>
@@ -216,7 +222,7 @@
 <p>We may request the minimum information needed to verify a representative&#x27;s authority. We take the necessary measures and notify users within applicable legal time limits. If we need to restrict, deny or defer a request, we explain the reasons and how to challenge that decision. You may request reconsideration through the same contact by identifying the request or its reference number.</p>
 <h2>13. Children&#x27;s privacy</h2>
 <p>No age check is required for viewing the tree and public wishes. Wish and ornament registration is limited to people aged 16 or older. If you are under 18 or a minor under the laws of your country of residence, you must obtain permission from a parent or legal guardian.</p>
-<p>We use self-confirmation and do not require dates of birth or identity documents. Where law requires parental consent and verification, we comply with those requirements. If we discover that we have processed information of someone who does not meet the participation requirements, we take appropriate measures under law.</p>
+<p>We use self-confirmation: in a confirmation step for wish registration, and by registering after the eligibility notice is shown for ornament registration. We do not require dates of birth or identity documents. Sending encouragement has no age requirement and no self-confirmation step. Where law requires parental consent and verification, we comply with those requirements. If we discover that we have processed information of someone who does not meet the participation requirements, we take appropriate measures under law.</p>
 <h2>14. Security safeguards</h2>
 <p>We use encrypted network communications, restricted access and administrator authentication, access records, abuse prevention, secure session management, encrypted backups and recovery procedures, and data minimization.</p>
 <p>If a personal information incident occurs, or we become aware of a possibility of leakage defined by law, we take necessary protective measures, notify affected persons or report to the relevant authorities as required. Where the legal conditions are met, such as when contact details are unavailable, we may notify users through a website notice or another lawful method.</p>
@@ -240,7 +246,7 @@
 <h2>16. Policy changes</h2>
 <p>We may revise this Privacy Policy to reflect changes in law, Service features or processing practices. We announce the effective date and material changes through the Service and obtain separate consent when required by law.</p>
 </article>
-<footer><a href="terms-en.html">Terms of Service</a> · <a href="versions/v5/privacy-en.html">Previous v5 version</a> · Merry Wish Tree · v6</footer>
+<footer><a href="terms-en.html">Terms of Service</a> · <a href="versions/v6/privacy-en.html">Previous v6 version</a> · Merry Wish Tree · v7</footer>
 </main>
 </body>
 </html>
