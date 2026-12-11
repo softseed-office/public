@@ -13,23 +13,21 @@ GitHub Pages 로 내보내는 정적 페이지. 앱과 App Store·Play 가 읽�
 | [`piano-checker/`](piano-checker/) | 피아노 체커 / Piano Checker — 개인정보처리방침·지원 (한) | https://softseed-office.github.io/public/piano-checker/privacy.html |
 | [`spinningtop/`](spinningtop/) | 팽이치기 / Top Spinning — 이용약관·개인정보처리방침 (한·영·일) | https://softseed-office.github.io/public/spinningtop/privacy.html |
 
-## 회사 앱 소개 페이지 — 카드 순서
+## 회사 앱 소개 페이지 — 카드 순서·필터
 
-열 때마다 앱 카드 순서가 섞인다. 주소에 `?top=숫자` 를 달면 그 카드가 맨 위에 오고 나머지만 섞인다.
+열 때마다 앱 카드 순서가 섞인다. 주소에 `?filter=이름` 을 달면 그 묶음의 카드만 보이고, 그 안에서 섞인다.
 
-| 주소 | 맨 위 카드 |
+| 주소 | 보이는 카드 |
 |---|---|
-| https://softseed-office.github.io/public/ | 랜덤 |
-| https://softseed-office.github.io/public/?top=1 | 어떤 문장 |
-| https://softseed-office.github.io/public/?top=2 | 긁 |
-| https://softseed-office.github.io/public/?top=3 | 팽이치기 |
-| https://softseed-office.github.io/public/?top=4 | 어? |
-| https://softseed-office.github.io/public/?top=5 | Merry Wish Tree |
+| https://softseed-office.github.io/public/ | 전부 |
+| https://softseed-office.github.io/public/?filter=lesser | 어떤 문장 · 어? |
+| https://softseed-office.github.io/public/?filter=squirrel | 긁 · 팽이치기 · 어? |
+| https://softseed-office.github.io/public/?filter=bunny | Merry Wish Tree |
 
-- 숫자는 `index.html` 에 카드가 적힌 순서다 — 카드를 더하거나 빼면 번호가 바뀌니 이 표도 고친다.
-- 숫자가 없거나 범위를 벗어나면(`0`, `9`, 글자) 전부 섞는다.
-- 캠페인 꼬리표와 함께 쓸 수 있다 — `?top=3&from=threads`.
-- 링크 미리보기(제목·이미지 `og.png`)는 `?top=` 과 상관없이 같다.
+- 묶음은 `index.html` 의 각 카드 `data-filter` 에 적는다 — 여러 묶음이면 띄어 쓴다(`data-filter="lesser squirrel"`). 카드를 더하면 거기에 묶음을 달고 이 표도 고친다.
+- `filter` 가 없거나 모르는 이름이면 전부 보인다.
+- 캠페인 꼬리표와 함께 쓸 수 있다 — `?filter=lesser&from=threads`.
+- 링크 미리보기(제목·이미지 `og.png`)는 `?filter=` 와 상관없이 같다.
 - `og.png` 는 [`og/og.html`](og/og.html) 로 찍는다 — 앱을 더하면 그 파일의 `ICONS` 에 아이콘을 더하고, 파일 맨 위 명령으로 다시 찍은 뒤 `index.html` 의 `og.png?v=` 숫자를 올린다.
 
 ## 배포

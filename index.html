@@ -132,7 +132,7 @@
   </header>
 
   <div id="apps">
-  <section class="app">
+  <section class="app" data-filter="lesser">
     <div class="app-head">
       <img src="a-thought/icon.png" alt="">
       <div>
@@ -147,7 +147,7 @@
     </div>
   </section>
 
-  <section class="app">
+  <section class="app" data-filter="squirrel">
     <div class="app-head">
       <img src="geulk/icon.png" alt="">
       <div>
@@ -162,7 +162,7 @@
     </div>
   </section>
 
-  <section class="app">
+  <section class="app" data-filter="squirrel">
     <div class="app-head">
       <img src="spinningtop/icon.png" alt="">
       <div>
@@ -177,7 +177,7 @@
     </div>
   </section>
 
-  <section class="app">
+  <section class="app" data-filter="lesser squirrel">
     <div class="app-head">
       <img src="little-world/icon.png" alt="">
       <div>
@@ -192,7 +192,7 @@
     </div>
   </section>
 
-  <section class="app">
+  <section class="app" data-filter="bunny">
     <div class="app-head">
       <img src="merry-wish-tree/icon.png" alt="">
       <div>
@@ -208,19 +208,23 @@
   </div>
   <script>
     // 열 때마다 앱 카드 순서를 섞는다 (Fisher–Yates). 카드 바로 뒤에서 돌려 그려지기 전에 끝낸다.
-    // 주소에 ?top=숫자 를 달면 그 카드가 맨 위에 오고 나머지만 섞인다 — 1 어떤 문장 · 2 긁 · 3 팽이치기 · 4 어? · 5 Merry Wish Tree (위에 적힌 순서).
-    // 숫자가 없거나 범위를 벗어나면 전부 섞는다. 스크립트가 돌지 않으면 위에 적힌 순서 그대로 보인다.
+    // 주소에 ?filter=lesser · squirrel · bunny 를 달면 카드의 data-filter 에 그 이름이 있는 카드만 남기고 섞는다.
+    // filter 가 없거나 아는 이름이 아니면(남는 카드가 없으면) 전부 보인다. 스크립트가 돌지 않으면 위에 적힌 순서대로 전부 보인다.
     (function () {
       var list = document.getElementById("apps");
       var cards = Array.prototype.slice.call(list.children);
-      var top = new URLSearchParams(location.search).get("top");
-      var pinned = /^\d+$/.test(top || "") ? cards[Number(top) - 1] : null;
-      if (pinned) cards.splice(cards.indexOf(pinned), 1);
+      var filter = (new URLSearchParams(location.search).get("filter") || "").trim().toLowerCase();
+      var kept = cards.filter(function (card) {
+        return (card.getAttribute("data-filter") || "").split(/\s+/).indexOf(filter) !== -1;
+      });
+      if (kept.length) {
+        cards.forEach(function (card) { if (kept.indexOf(card) === -1) list.removeChild(card); });
+        cards = kept;
+      }
       for (var i = cards.length - 1; i > 0; i--) {
         var j = Math.floor(Math.random() * (i + 1));
         var t = cards[i]; cards[i] = cards[j]; cards[j] = t;
       }
-      if (pinned) cards.unshift(pinned);
       cards.forEach(function (card) { list.appendChild(card); });
     })();
   </script>
