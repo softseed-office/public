@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SOFTSEED · 앱</title>
-  <meta name="description" content="SOFTSEED가 만드는 앱 — 어떤 문장, 긁, 팽이치기, 어?">
+  <meta name="description" content="SOFTSEED가 만드는 앱 — 어떤 문장, 긁, 팽이치기, 어?, Merry Wish Tree">
   <meta property="og:title" content="SOFTSEED가 만드는 앱">
-  <meta property="og:description" content="어떤 문장 · 긁 · 팽이치기 · 어?">
+  <meta property="og:description" content="어떤 문장 · 긁 · 팽이치기 · 어? · Merry Wish Tree">
   <meta property="og:type" content="website">
   <!-- 링크 미리보기 이미지 (1200×630). 크롤러는 상대 주소를 못 읽으니 전체 주소로 적는다. 앱 구성이 바뀌면 og.png 도 다시 만든다. -->
   <meta property="og:image" content="https://softseed-office.github.io/public/og.png?v=3">
@@ -191,10 +191,24 @@
       <a id="little-world-play" href="https://play.google.com/store/apps/details?id=com.softseed.littleworld" aria-label="Android — Google Play">Android</a>
     </div>
   </section>
+
+  <section class="app">
+    <div class="app-head">
+      <img src="merry-wish-tree/icon.png" alt="">
+      <div>
+        <h2>Merry Wish Tree</h2>
+        <p class="tagline">모두의 소원이 모이는 하나의 크리스마스 트리.</p>
+      </div>
+    </div>
+    <p class="desc">눈 내리는 광장의 트리 하나에 소원과 오너먼트를 달고, 다른 사람의 소원도 응원해 보세요. 크리스마스 자정, 모든 소원이 산타에게 전해집니다. 설치 없이 웹에서 바로 열려요.</p>
+    <div class="stores">
+      <a id="merry-wish-tree-web" href="https://merrywishtree.com/" aria-label="웹에서 열기 — merrywishtree.com">웹에서 열기</a>
+    </div>
+  </section>
   </div>
   <script>
     // 열 때마다 앱 카드 순서를 섞는다 (Fisher–Yates). 카드 바로 뒤에서 돌려 그려지기 전에 끝낸다.
-    // 주소에 ?top=숫자 를 달면 그 카드가 맨 위에 오고 나머지만 섞인다 — 1 어떤 문장 · 2 긁 · 3 팽이치기 · 4 어? (위에 적힌 순서).
+    // 주소에 ?top=숫자 를 달면 그 카드가 맨 위에 오고 나머지만 섞인다 — 1 어떤 문장 · 2 긁 · 3 팽이치기 · 4 어? · 5 Merry Wish Tree (위에 적힌 순서).
     // 숫자가 없거나 범위를 벗어나면 전부 섞는다. 스크립트가 돌지 않으면 위에 적힌 순서 그대로 보인다.
     (function () {
       var list = document.getElementById("apps");
