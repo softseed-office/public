@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>og.png 원본</title>
+<!--
+  앱 소개 페이지의 링크 미리보기 이미지(og.png, 1200×630)를 그리는 원본.
+  앱이 늘면 아래 ICONS 에 아이콘 경로를 더하고, 저장소 맨 위에서 다시 찍는다:
+
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars \
+    --force-device-scale-factor=1 --window-size=1200,630 --virtual-time-budget=3000 \
+    --screenshot="$PWD/og.png" "file://$PWD/og/og.html"
+
+  그다음 index.html 의 og:image 주소 끝 ?v= 숫자를 하나 올린다 (메신저 캐시를 비우려고).
+-->
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #f7f7fa;
+    font-family: -apple-system, "SF Pro Display", "Apple SD Gothic Neo", sans-serif; color: #1f2633; }
+  .mosaic { position: absolute; left: 50%; top: 50%; display: grid; gap: 48px; transform: rotate(-8deg); }
+  .col { display: flex; flex-direction: column; gap: 48px; }
+  .col:nth-child(even) { margin-top: 108px; } /* (타일 + 간격) / 2 — 열마다 반 칸 엇갈림 */
+  .mosaic img { width: 168px; height: 168px; border-radius: 22.5%; display: block; object-fit: cover;
+    box-shadow: 0 4px 14px rgba(31, 38, 51, .08); }
+  /* 가운데로 갈수록 배경색으로 덮어, 아이콘은 가장자리에서만 또렷하고 시선은 이름에 모인다 */
+  .veil { position: absolute; inset: 0; background: radial-gradient(ellipse 46% 52% at 50% 50%,
+    rgba(247, 247, 250, 1) 0%, rgba(247, 247, 250, .98) 50%, rgba(247, 247, 250, .3) 100%); }
+  h1 { position: absolute; left: 0; right: 0; top: 50%; margin: 0; transform: translateY(-50%);
+    text-align: center; font-size: 96px; font-weight: 800; letter-spacing: -1px; }
+</style>
+</head>
+<body>
+<div class="mosaic"></div>
+<div class="veil"></div>
+<h1>SOFTSEED</h1>
+<script>
+  // index.html 카드 순서대로. 시즌 아이콘(크리스마스 팽이)은 시즌이 끝나면 지운다.
+  const ICONS = [
+    '../a-thought/press/icon-1024.png',
+    '../geulk/icon.png',
+    '../spinningtop/icon.png',
+    '../little-world/icon.png',
+    '../merry-wish-tree/icon.png',
+    'spinningtop-xmas.png',
+  ];
+  const COLS = 9, ROWS = 5, TILE = 168, GAP = 48;
+
+  const mosaic = document.querySelector('.mosaic');
+  mosaic.style.gridTemplateColumns = `repeat(${COLS}, auto)`;
+  const tiles = [];
+  for (let c = 0; c < COLS; c++) {
+    const col = document.createElement('div');
+    col.className = 'col';
+    for (let r = 0; r < ROWS; r++) tiles.push(col.appendChild(new Image()));
+    mosaic.appendChild(col);
+  }
+  mosaic.style.marginLeft = -(COLS * TILE + (COLS - 1) * GAP) / 2 + 'px';
+  mosaic.style.marginTop = -(ROWS * TILE + (ROWS - 1) * GAP) / 2 + 'px';
+
+  // 또렷하게 보이는 칸(가운데 막 바깥, 화면 안)부터, 지금까지 가장 적게 쓴 앱 가운데
+  // 바로 옆 칸에 없는 것을 골라 넣는다. 그래서 앱이 몇 개든 고르게 보이고 이웃끼리 겹치지 않는다.
+  const W = 1200, H = 630, at = t => {
+    const b = t.getBoundingClientRect();
+    const x = b.left + b.width / 2, y = b.top + b.height / 2;
+    return { x, y, d: ((x - W / 2) / (W * .46)) ** 2 + ((y - H / 2) / (H * .52)) ** 2,
+      a: Math.atan2(y - H / 2, x - W / 2) };
+  };
+  const placed = tiles.map(t => ({ t, ...at(t) }));
+  const inFrame = p => p.x > -40 && p.x < W + 40 && p.y > -40 && p.y < H + 40;
+  const seen = placed.filter(p => p.d > .45 && inFrame(p)).sort((p, q) => p.a - q.a);
+  const rest = placed.filter(p => !seen.includes(p));
+  const count = ICONS.map(() => 0), near = (TILE + GAP) * 1.6;
+  for (const p of [...seen, ...rest]) {
+    const taken = new Set(placed.filter(q => q.icon !== undefined && Math.hypot(q.x - p.x, q.y - p.y) < near).map(q => q.icon));
+    const pool = ICONS.map((_, i) => i).filter(i => !taken.has(i));
+    const pick = (pool.length ? pool : ICONS.map((_, i) => i)).sort((i, j) => count[i] - count[j] || i - j)[0];
+    p.icon = pick;
+    if (seen.includes(p)) count[pick]++;
+    p.t.src = ICONS[pick];
+  }
+</script>
+</body>
+</html>

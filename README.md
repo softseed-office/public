@@ -30,6 +30,7 @@ GitHub Pages 로 내보내는 정적 페이지. 앱과 App Store·Play 가 읽�
 - 숫자가 없거나 범위를 벗어나면(`0`, `9`, 글자) 전부 섞는다.
 - 캠페인 꼬리표와 함께 쓸 수 있다 — `?top=3&from=threads`.
 - 링크 미리보기(제목·이미지 `og.png`)는 `?top=` 과 상관없이 같다.
+- `og.png` 는 [`og/og.html`](og/og.html) 로 찍는다 — 앱을 더하면 그 파일의 `ICONS` 에 아이콘을 더하고, 파일 맨 위 명령으로 다시 찍은 뒤 `index.html` 의 `og.png?v=` 숫자를 올린다.
 
 ## 배포
 
