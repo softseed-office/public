@@ -8,6 +8,7 @@ GitHub Pages 로 내보내는 정적 페이지. 앱과 App Store·Play 가 읽�
 | [`a-thought/`](a-thought/) | 어떤 문장 / A Thought — 개인정보처리방침·지원 (한·영·일) | https://softseed-office.github.io/public/a-thought/ |
 | [`aomo/`](aomo/) | AOMO — 이용약관·개인정보처리방침 (한·영) | https://softseed-office.github.io/public/aomo/ |
 | [`geulk/`](geulk/) | 긁 — 이용약관·개인정보처리방침 (한·영·일) | https://softseed-office.github.io/public/geulk/privacy.html |
+| [`little-world/`](little-world/) | 어? / Huh? — 이용약관·개인정보처리방침 (한·영·일) | https://softseed-office.github.io/public/little-world/privacy.html |
 | [`merry-wish-tree/`](merry-wish-tree/) | Merry Wish Tree — 이용약관·개인정보처리방침·이용 안내 (한·영, v6 2026-12-04) | [이용약관 KO](https://softseed-office.github.io/public/merry-wish-tree/terms.html) · [EN](https://softseed-office.github.io/public/merry-wish-tree/terms-en.html) / [개인정보처리방침 KO](https://softseed-office.github.io/public/merry-wish-tree/privacy.html) · [EN](https://softseed-office.github.io/public/merry-wish-tree/privacy-en.html)  / [이용 안내 KO](https://softseed-office.github.io/public/merry-wish-tree/guide/ko.html) · [EN](https://softseed-office.github.io/public/merry-wish-tree/guide/en.html) |
 | [`piano-checker/`](piano-checker/) | 피아노 체커 / Piano Checker — 개인정보처리방침·지원 (한) | https://softseed-office.github.io/public/piano-checker/privacy.html |
 | [`spinningtop/`](spinningtop/) | 팽이치기 / Top Spinning — 이용약관·개인정보처리방침 (한·영·일) | https://softseed-office.github.io/public/spinningtop/privacy.html |
@@ -22,7 +23,8 @@ GitHub Pages 로 내보내는 정적 페이지. 앱과 App Store·Play 가 읽�
 | https://softseed-office.github.io/public/?top=1 | 어떤 문장 |
 | https://softseed-office.github.io/public/?top=2 | 긁 |
 | https://softseed-office.github.io/public/?top=3 | 팽이치기 |
-| https://softseed-office.github.io/public/?top=4 | Merry Wish Tree |
+| https://softseed-office.github.io/public/?top=4 | 어? |
+| https://softseed-office.github.io/public/?top=5 | Merry Wish Tree |
 
 - 숫자는 `index.html` 에 카드가 적힌 순서다 — 카드를 더하거나 빼면 번호가 바뀌니 이 표도 고친다.
 - 숫자가 없거나 범위를 벗어나면(`0`, `9`, 글자) 전부 섞는다.
