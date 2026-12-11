@@ -22,6 +22,7 @@ GitHub Pages 로 내보내는 정적 페이지. 앱과 App Store·Play 가 읽�
 | https://softseed-office.github.io/public/?top=1 | 어떤 문장 |
 | https://softseed-office.github.io/public/?top=2 | 긁 |
 | https://softseed-office.github.io/public/?top=3 | 팽이치기 |
+| https://softseed-office.github.io/public/?top=4 | Merry Wish Tree |
 
 - 숫자는 `index.html` 에 카드가 적힌 순서다 — 카드를 더하거나 빼면 번호가 바뀌니 이 표도 고친다.
 - 숫자가 없거나 범위를 벗어나면(`0`, `9`, 글자) 전부 섞는다.
