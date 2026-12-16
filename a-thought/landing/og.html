@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>어떤 문장 og.png 원본</title>
+<!--
+  어떤 문장 랜딩(a-thought/index.html)의 링크 미리보기 이미지(og.png, 1200×630)를 그리는 원본.
+  저장소 맨 위에서 다시 찍는다:
+
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars \
+    --force-device-scale-factor=1 --window-size=1200,630 --virtual-time-budget=3000 \
+    --screenshot="$PWD/a-thought/landing/og.png" "file://$PWD/a-thought/landing/og.html"
+
+  그다음 a-thought/index.html 의 og:image 주소 끝 ?v= 숫자를 하나 올린다 (메신저 캐시를 비우려고).
+-->
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; color: #1f2633;
+    font-family: "Nanum Myeongjo", "AppleMyungjo", serif; }
+  body {
+    display: flex; align-items: center; justify-content: center; gap: 56px;
+    background:
+      radial-gradient(ellipse 380px 190px at 110px 150px, rgba(255, 255, 255, .9), rgba(255, 255, 255, 0) 70%),
+      radial-gradient(ellipse 340px 170px at 1080px 90px, rgba(255, 255, 255, .85), rgba(255, 255, 255, 0) 70%),
+      radial-gradient(ellipse 460px 200px at 900px 560px, rgba(255, 255, 255, .6), rgba(255, 255, 255, 0) 70%),
+      linear-gradient(180deg, #cfe4fb 0%, #e3effc 45%, #fcf7f0 100%);
+  }
+  img { width: 240px; height: 240px; border-radius: 22.5%; box-shadow: 0 18px 44px rgba(64, 110, 170, .3); }
+  h1 { margin: 0; font-size: 104px; font-weight: 800; letter-spacing: -2px; line-height: 1.2; }
+  p { margin: 14px 0 0; font-family: -apple-system, "Apple SD Gothic Neo", sans-serif; font-size: 36px; color: #56607a; }
+</style>
+</head>
+<body>
+  <img src="icon.png" alt="">
+  <div>
+    <h1>어떤 문장</h1>
+    <p>쓰면 그림이 되고, 쌓이면 머릿속 지도</p>
+  </div>
+</body>
+</html>
