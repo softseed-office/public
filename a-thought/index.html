@@ -233,21 +233,45 @@
   // 예) ?c=2612-meta-diary → App Store 는 ct, Google Play 는 referrer 의 utm_campaign.
   // 영문 소문자·숫자·하이픈만 받는다. 없거나 그 밖의 값이면 위 href(캠페인 값 없는 기본 링크) 그대로.
   // 스크립트가 돌지 않아도 기본 링크로 스토어는 열린다.
+  //
+  // Android 에서는 Play 버튼을 market:// 주소로 바꿔 Play 스토어 앱을 바로 연다.
+  // 인스타그램 같은 앱 안 브라우저는 https://play.google.com 주소를 웹 Play 스토어로 열어,
+  // 로그인이 안 된 화면에서 설치가 끊긴다. referrer 는 market:// 에서도 그대로 전달된다.
+  // 앱이 열리지 않으면(페이지가 그대로 보이면) 1.5초 뒤 웹 주소로 넘긴다.
   (function () {
     var APP_STORE_ID = "6820541035";   // App Store Connect › 앱 정보 › Apple ID
     var PROVIDER_TOKEN = "72910800";   // App Store Connect 캠페인 링크의 pt
     var PLAY_ID = "com.softseed.athought";
-    var c;
-    try { c = new URLSearchParams(location.search).get("c"); } catch (e) { return; }
-    if (!c || !/^[a-z0-9-]{1,60}$/.test(c)) return;
-    var links = {
-      "app-store": "https://apps.apple.com/app/apple-store/id" + APP_STORE_ID + "?pt=" + PROVIDER_TOKEN + "&ct=" + c + "&mt=8",
-      "play": "https://play.google.com/store/apps/details?id=" + PLAY_ID + "&referrer=" +
-        encodeURIComponent("utm_source=instagram&utm_medium=ad&utm_campaign=" + c)
-    };
+    var c = null;
+    try { c = new URLSearchParams(location.search).get("c"); } catch (e) {}
+    if (!c || !/^[a-z0-9-]{1,60}$/.test(c)) c = null;
+
+    var playQuery = "id=" + PLAY_ID + (c
+      ? "&referrer=" + encodeURIComponent("utm_source=instagram&utm_medium=ad&utm_campaign=" + c)
+      : "");
+    var playWeb = "https://play.google.com/store/apps/details?" + playQuery;
+    var android = document.documentElement.className === "android";
+    var links = {};
+    if (c) {
+      links["app-store"] = "https://apps.apple.com/app/apple-store/id" + APP_STORE_ID + "?pt=" + PROVIDER_TOKEN + "&ct=" + c + "&mt=8";
+      links["play"] = playWeb;
+    }
+    if (android) links["play"] = "market://details?" + playQuery;
+
+    function fallbackToWeb() {
+      var timer = setTimeout(function () {
+        if (!document.hidden) location.href = playWeb;
+      }, 1500);
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden) clearTimeout(timer);
+      }, { once: true });
+    }
+
     var buttons = document.querySelectorAll("a[data-store]");
     for (var i = 0; i < buttons.length; i++) {
-      buttons[i].href = links[buttons[i].getAttribute("data-store")];
+      var store = buttons[i].getAttribute("data-store");
+      if (links[store]) buttons[i].href = links[store];
+      if (android && store === "play") buttons[i].addEventListener("click", fallbackToWeb);
     }
   })();
 </script>
