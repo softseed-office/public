@@ -19,7 +19,7 @@
   <p><a href="#account-deletion"><strong>Request deletion of your AOMO account</strong></a></p>
 
   <div class="card">
-    <p><strong>Your photos, videos, and face analysis results are never sent to our servers.</strong> Your archive (collections, tags, memos, bookmarks) is stored on your device, and a backup copy is stored on our servers <strong>only if you agree to server backup</strong>. Face analysis results are stored only on your device. Otherwise, our servers store only what is needed for sign-in and your profile.</p>
+    <p><strong>Your photos, videos, and face analysis results are never sent to our servers.</strong> Your archive (collections, tags, memos, bookmarks) is stored on your device, and a backup copy is stored on our servers <strong>only if you agree to server backup</strong>. Face analysis results are stored only on your device. Otherwise, our servers store only what is needed for sign-in, your profile, and running the service. While you use the App for free, it shows <strong>Google AdMob ads</strong>, and device information is sent to Google for them.</p>
   </div>
 
   <p>SOFTSEED Inc. ("we") processes the personal information of users of AOMO (the "App") in accordance with the Personal Information Protection Act of Korea and other applicable laws. This policy explains what information we process, why, and for how long.</p>
@@ -52,8 +52,37 @@
     <li><strong>Usage statistics</strong> (Google Firebase Analytics): records of how you use the App, such as screens viewed and features used, an app instance ID, and device model, OS version, and country. Used to improve the service and understand how it is used; deleted automatically after the retention period set in Firebase.</li>
     <li><strong>Error information</strong> (Google Firebase Crashlytics): where the App crashed or failed to save and its state at the time, device information, and an installation identifier. Used to fix errors; deleted 90 days after collection.</li>
     <li><strong>Device verification</strong> (Google Firebase App Check): a verification token used to confirm that requests to our servers come from a genuine installation of AOMO. To issue it, Google Play Integrity (Android) or Apple App Attest (iOS) checks the integrity of your device and the App. Used only to prevent abuse and not stored on our servers.</li>
+    <li><strong>Face detection tool diagnostics</strong> (Google ML Kit, Android only): device manufacturer, model, and OS version, App name and version, an installation identifier, and performance information such as processing speed and errors. Google uses it for diagnostics and usage analytics of the tool and keeps it under its own policy.</li>
   </ul>
-  <p>Usage statistics and error information never include your photos or videos, your archive, or face analysis results.</p>
+  <p>Usage statistics, error information, and face detection tool diagnostics never include your photos or videos, your archive, or face analysis results.</p>
+
+  <h3>Ads</h3>
+  <p>We show Google AdMob ads to users without an active subscription. The Google Mobile Ads SDK in the App sends the following information directly to Google.</p>
+  <ul>
+    <li><strong>What</strong>: device identifiers such as the advertising identifier (the IDFA on iPhone if you allow tracking, the advertising ID on Android), IP address and the approximate location estimated from it, device model, OS version, language, and App version, records of ads you view or tap, and performance and error information from the ads SDK</li>
+    <li><strong>Why</strong>: to show ads (including personalized ads), measure ad performance, and prevent fraud</li>
+    <li><strong>Personalized ads and tracking</strong>: on iPhone, the IDFA is used only if you allow it in the App Tracking Transparency prompt. If you don't, every feature still works and ads may still appear. On Android, you can delete your advertising ID or turn off personalized ads in your device settings.</li>
+    <li><strong>Subscribers</strong>: we do not show ads while you have an ad-free or Premium subscription. However, some device information may be sent to Google when the ads SDK starts as you open the App.</li>
+    <li><strong>What we don't send</strong>: your photos and videos, archive, face analysis results, name, email address, and search text are not included in ad requests.</li>
+    <li><strong>How long</strong>: as set out in Google's privacy policy and data retention practices</li>
+  </ul>
+
+  <h3>Subscriptions</h3>
+  <ul>
+    <li><strong>What</strong>: the subscription product, status, and validity period confirmed by the App Store or Google Play</li>
+    <li><strong>Why</strong>: to provide subscription benefits (no ads, AI features) and restore purchases</li>
+    <li><strong>How</strong>: Apple or Google processes payments. We do not receive payment details such as card numbers. Your subscription status is checked on your device and is not stored on our servers.</li>
+    <li><strong>How long</strong>: the status stored on your device is kept until you delete the App. Payment records are handled under Apple's or Google's policy.</li>
+  </ul>
+
+  <h3>AI search</h3>
+  <p>Photo analysis for AI search and finding similar photos happens on your device; photos and analysis results are not sent to a server. If your search text is not in English, it is translated into English first. How it is translated depends on your device.</p>
+  <ul>
+    <li><strong>iPhone</strong>: translated on your device with Apple's translation feature. Your search text is not sent to our servers.</li>
+    <li><strong>Android</strong>: your search text is sent through our servers (Google Firebase) to OpenAI for translation. Your name, email address, account identifier, and photos are not sent to OpenAI. Our servers do not store the search text or its translation; to prevent excessive use, they record only a value converted from your account identifier, the times and number of translation requests, and their cost.</li>
+    <li><strong>How long (Android)</strong>: per-user usage records are kept for up to 30 days after your last use. OpenAI may keep the text it receives and its translation for up to 30 days to prevent abuse, or longer if required by law or needed to protect its services.</li>
+    <li><strong>Your choice</strong>: nothing is sent if you don't use AI search. Regular search remains available.</li>
+  </ul>
 
   <h3>Contact support</h3>
   <ul>
@@ -78,10 +107,11 @@
   <p>For deletion requests sent to the email address in section 8, we use the sender’s address, sign-up email address, and message only to verify identity, process the request, and send the result. We delete them without delay once processing is complete.</p>
 
   <h2>2. Information stored on your device</h2>
-  <p>The following information is stored on your device. We cannot see it. If you agree to server backup, only the "Server backup" data in section 1 is backed up to our servers.</p>
+  <p>The following information is stored on your device. We cannot see it (AI search text on Android is handled as described under "AI search" in section 1). If you agree to server backup, only the "Server backup" data in section 1 is backed up to our servers.</p>
   <ul>
     <li>Your archive: collections, tags, memos, bookmarks (address, title, summary, and preview image address), and recent searches</li>
     <li>The identifiers of the photos and videos in your photo library, their file names, capture times, sizes, and durations, and preview images (also used by the Home Screen widget)</li>
+    <li>Photo analysis results (if you use AI search) and your subscription status</li>
     <li>Your app lock passcode and notification settings</li>
   </ul>
   <p>Original photos and videos are never copied into the App or sent to a server. Your archive is kept out of device backups (iCloud Backup or computer backups on iPhone, Google backup on Android); after reinstalling the App or switching devices, it can be restored only from server backup. Other information (preview images, notification settings, and so on) may be included in your device backup depending on your backup settings, which are governed by Apple or Google and your settings.</p>
@@ -100,16 +130,17 @@
   <ul>
     <li><strong>Photos</strong> (required): to show the photos and videos in your library and add them to your archive. Photos are never sent to a server.</li>
     <li><strong>Notifications</strong> (optional): for reminders about unsorted photos, new photos of people you follow, and in-app messages. All notifications are local notifications scheduled on your device; no device information or push token is sent for them.</li>
+    <li><strong>Tracking</strong> (optional, iPhone): to show ads that match your interests. Every feature of the App works even if you don't allow it.</li>
   </ul>
   <p>You can use the App's other features without the optional permission, and you can change permissions at any time in your device's Settings app. The App does not use location, camera, or contacts permissions.</p>
 
   <h2>5. Bookmarks and internet use</h2>
-  <p>When you add a bookmark, the App opens the web address you entered directly on your device to read its title, summary, and preview image, and loads the preview image directly from that website. As with any web visit, the website may receive technical information such as your IP address, which is handled under that website's own policy. The App also connects to our servers to receive collage templates and announcements.</p>
+  <p>When you add a bookmark, the App opens the web address you entered directly on your device to read its title, summary, and preview image, and loads the preview image directly from that website. As with any web visit, the website may receive technical information such as your IP address, which is handled under that website's own policy. The App also connects to our servers to receive collage templates and announcements. Model files needed for AI features are downloaded from Hugging Face, which may receive technical information such as your IP address.</p>
 
   <h2>6. Sharing, processors, and international transfers</h2>
-  <p>We do not share your personal information with third parties. To run the service, we entrust processing as follows, which involves a transfer of personal information outside Korea.</p>
+  <p>Except for ads as described below, we do not share your personal information with third parties. To run the service, we entrust processing as follows, which involves a transfer of personal information outside Korea.</p>
   <ul>
-    <li>Processor and recipient: Google LLC (Google Firebase — Authentication, Cloud Firestore, Cloud Functions, Cloud Storage, Analytics, Crashlytics, Remote Config, App Check)</li>
+    <li>Processor and recipient: Google LLC (Google Firebase — Authentication, Cloud Firestore, Cloud Functions, Cloud Storage, Analytics, Crashlytics, Remote Config, App Check, and ML Kit on Android)</li>
     <li>Purpose: account authentication, storing account and profile information, storing server backup files (if you agree), analyzing usage statistics and errors, and verifying App requests</li>
     <li>Countries: Korea, the United States, and other countries where Google operates data centers (account and profile information and server backups are stored in the Seoul, Korea region)</li>
     <li>When and how: sent encrypted over the internet while you use the App</li>
@@ -124,7 +155,25 @@
     <li>Data and retention: the contact support information in section 1</li>
     <li>How to refuse: instead of the in-app form, you can contact us at the email address in section 11.</li>
   </ul>
-  <p>Google or Apple, whichever you choose, handles account authentication during sign-in under its own privacy policy. The App does not use ad SDKs, personalized ads, or tracking across other companies' apps and websites.</p>
+  <ul>
+    <li>Processor and recipient: OpenAI (OpenAI API) — AI search on Android only</li>
+    <li>Purpose: translating search text</li>
+    <li>Countries: the United States and other countries where OpenAI processes data</li>
+    <li>When and how: sent encrypted over the internet when AI search needs a translation</li>
+    <li>Data and retention: the "AI search" information in section 1</li>
+    <li>How to refuse: do not use AI search.</li>
+  </ul>
+  <h3>Sharing for ads</h3>
+  <p>The Google Mobile Ads SDK in the App sends the ads information in section 1 directly to Google. Google handles it under its own policy (<a href="https://policies.google.com/technologies/partner-sites?hl=en">How Google uses information from sites or apps that use our services</a>).</p>
+  <ul>
+    <li>Recipient: Google LLC (Google AdMob)</li>
+    <li>Purpose: showing ads (including personalized ads), measuring ad performance, and preventing fraud</li>
+    <li>Data and retention: the ads information in section 1</li>
+    <li>Countries: the United States and other countries where Google operates data centers</li>
+    <li>When and how: sent encrypted over the internet when you open the App and when ads are loaded or shown</li>
+    <li>How to refuse: you can refuse personalized ads and tracking as described under "Personalized ads and tracking" in section 1. If you do not want anything sent, delete the App.</li>
+  </ul>
+  <p>Google or Apple, whichever you choose, handles account authentication during sign-in under its own privacy policy.</p>
 
   <h2 id="data-deletion">7. Deletion</h2>
   <ul>
@@ -134,12 +183,14 @@
     <li>Customer support inquiries are deleted from the Slack channel without delay once they are answered and resolved.</li>
     <li>Deleting your account in the App also removes collections, tags, memos, bookmarks, recent searches, message history, and the app lock passcode from the device you use to delete your account. Scheduled app notifications are canceled. Original photos and videos stay in your photo library.</li>
     <li>Device preferences such as the app icon and your face classification consent setting remain after account deletion. Uninstalling the App removes the remaining data stored inside the App.</li>
+    <li>Per-user usage records for AI search translation (Android) are deleted after you delete your account, once costs are confirmed as settled.</li>
+    <li>Deleting your account does not cancel an App Store or Google Play subscription. You need to cancel it in the store.</li>
     <li>Usage statistics and error information are not linked to your account and are deleted automatically after the periods in section 1.</li>
     <li>Information we are required by law to keep is stored separately for the required period and then destroyed.</li>
   </ul>
 
   <h2>8. Your rights</h2>
-  <p>You can ask at any time to access, correct, or delete your personal information, or to stop its processing, and you can withdraw your consent. You can edit your profile in the App, withdraw face information consent and server backup consent in Settings, and delete your account with Delete account. For any other request, contact us at the address below and we will handle it without delay.</p>
+  <p>You can ask at any time to access, correct, or delete your personal information, or to stop its processing, and you can withdraw your consent. You can edit your profile in the App, withdraw face information consent and server backup consent in Settings, change the tracking permission in your device's Settings app, and delete your account with Delete account. For any other request, contact us at the address below and we will handle it without delay.</p>
 
   <section aria-labelledby="account-deletion">
     <h3 id="account-deletion">Request deletion of your AOMO account</h3>
@@ -172,7 +223,9 @@
   <p>If this policy changes, we will post the changes and the effective date on this page and in the App's announcements at least 7 days in advance (30 days for changes that are unfavorable to you). If the App starts handling new information, we will update this page before the App update.</p>
   <p>This English version is provided for convenience. If it differs from the Korean version, the Korean version prevails.</p>
 
-  <p class="meta">Effective: October 21, 2026</p>
+  <p>Changes (effective December 31, 2026): added ads (Google AdMob) and the tracking permission, subscriptions, AI search including search text translation on Android (OpenAI), and face detection tool diagnostics on Android to sections 1, 2, 4, 5, 6, 7, and 8. Corrected the statement in section 6 that the App does not use ad SDKs or tracking.</p>
+
+  <p class="meta">Effective: December 31, 2026 (previous version: October 21, 2026)</p>
 
   <footer>
     <a href="terms-en.html">Terms of Service</a> · AOMO · SOFTSEED Inc.
