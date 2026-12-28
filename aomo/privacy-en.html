@@ -97,7 +97,7 @@
     <li><strong>Data</strong>: your archive (collection names, aliases, memos, and tags; bookmark addresses, titles, summaries, and preview image addresses; creation and edit times), information used to find your photos and videos again (their photo library identifiers, type, width and height, duration, capture time, and original file name, size, and format), backup information (account identifier; backup time; numbers of collections, photos, and bookmarks; app build number; device platform), and the time you agreed to server backup, the version of the notice you agreed to, and your auto backup setting</li>
     <li><strong>Purpose</strong>: restoring your archive after you reinstall the App or switch devices</li>
     <li><strong>How</strong>: processed only if you agree to server backup. Original photos and videos, face analysis results, recent searches, and your app lock passcode are never uploaded. With auto backup on, the App backs up automatically when your archive changes; you can turn auto backup off or back up manually in <strong>Settings → Data Backup</strong>.</li>
-    <li><strong>How long</strong>: until you delete your server backup (withdrawing consent) or delete your account. Besides the latest backup, we keep one copy made once a day. If you choose "Start fresh" instead of restoring on another device, we keep the previous backup for 30 days and then delete it automatically.</li>
+    <li><strong>How long</strong>: until you delete your server backup (withdrawing consent) or delete your account. Besides the latest backup, we keep one copy made once a day. If you choose "Start fresh" instead of restoring on another device, we keep the previous backup for 30 days and then delete it automatically. Backup files that are deleted or replaced by a newer backup are kept in a recoverable state for up to 7 days in case of an accident or error, and are then permanently deleted.</li>
     <li><strong>Your choice</strong>: you do not have to agree. If you don't, only server backup and restore are unavailable; all other features remain available.</li>
   </ul>
 
@@ -177,9 +177,10 @@
 
   <h2 id="data-deletion">7. Deletion</h2>
   <ul>
-    <li>When you use <strong>Settings → Delete account</strong>, your account, profile, nickname, device and usage information, and server backups are deleted from our servers without delay.</li>
+    <li>When you use <strong>Settings → Delete account</strong>, your account, profile, nickname, device and usage information, and server backups are deleted from our servers without delay. Server backup files are permanently deleted once the recovery period described below ends.</li>
     <li>When you use <strong>Settings → Data Backup → Delete Server Backup</strong>, your server backup and all its copies are deleted without delay and your consent to server backup is withdrawn. Turning off auto backup alone keeps the backups already stored.</li>
     <li>A previous backup kept when you choose "Start fresh" is deleted automatically after 30 days.</li>
+    <li>Deleted server backup files are kept in a recoverable state for up to 7 days in case of an accident or error, and are then permanently deleted automatically. During this period, they are not available in the App.</li>
     <li>Customer support inquiries are deleted from the Slack channel without delay once they are answered and resolved.</li>
     <li>Deleting your account in the App also removes collections, tags, memos, bookmarks, recent searches, message history, and the app lock passcode from the device you use to delete your account. Scheduled app notifications are canceled. Original photos and videos stay in your photo library.</li>
     <li>Device preferences such as the app icon and your face classification consent setting remain after account deletion. Uninstalling the App removes the remaining data stored inside the App.</li>
