@@ -49,12 +49,12 @@
 
   <h3>Information collected automatically</h3>
   <ul>
-    <li><strong>Usage statistics</strong> (Google Firebase Analytics): records of how you use the App, such as screens viewed and features used, an app instance ID, and device model, OS version, and country. Used to improve the service and understand how it is used; deleted automatically after the retention period set in Firebase.</li>
+    <li><strong>Usage statistics</strong> (Google Firebase Analytics): We collect information about screens viewed and features used, your app instance ID, device model, OS version, and country to understand usage and improve the service. As we expand usage analytics, we may also collect information about button taps, collection and item counts, and how you use search. If we introduce subscription conversion tracking, we may collect the subscription product, purchase amount, currency, and whether a free trial applies. Usage statistics are deleted automatically after the retention period set in Firebase.</li>
     <li><strong>Error information</strong> (Google Firebase Crashlytics): where the App crashed or failed to save and its state at the time, device information, and an installation identifier. Used to fix errors; deleted 90 days after collection.</li>
     <li><strong>Device verification</strong> (Google Firebase App Check): a verification token used to confirm that requests to our servers come from a genuine installation of AOMO. To issue it, Google Play Integrity (Android) or Apple App Attest (iOS) checks the integrity of your device and the App. Used only to prevent abuse and not stored on our servers.</li>
     <li><strong>Face detection tool diagnostics</strong> (Google ML Kit, Android only): device manufacturer, model, and OS version, App name and version, an installation identifier, and performance information such as processing speed and errors. Google uses it for diagnostics and usage analytics of the tool and keeps it under its own policy.</li>
   </ul>
-  <p>Usage statistics, error information, and face detection tool diagnostics never include your photos or videos, your archive, or face analysis results.</p>
+  <p>Usage statistics, error information, and face detection tool diagnostics never include your photos or videos, your archive, or face analysis results. Usage statistics also exclude collection names, tag contents, and the text of search queries.</p>
 
   <h3>Ads</h3>
   <p>We show Google AdMob ads to users without an active subscription. The Google Mobile Ads SDK in the App sends the following information directly to Google.</p>
@@ -71,7 +71,7 @@
   <ul>
     <li><strong>What</strong>: the subscription product, status, and validity period confirmed by the App Store or Google Play</li>
     <li><strong>Why</strong>: to provide subscription benefits (no ads, AI features) and restore purchases</li>
-    <li><strong>How</strong>: Apple or Google processes payments. We do not receive payment details such as card numbers. Your subscription status is checked on your device and is not stored on our servers.</li>
+    <li><strong>How</strong>: Apple or Google processes payments. We do not collect payment details such as card or bank account numbers. We check your subscription status on your device to verify access to subscription benefits and do not store that status on our servers. As described under Usage statistics above, we may process purchase information through Google Firebase Analytics to measure service usage and analyze subscriptions.</li>
     <li><strong>How long</strong>: the status stored on your device is kept until you delete the App. Payment records are handled under Apple's or Google's policy.</li>
   </ul>
 
@@ -223,6 +223,8 @@
   <h2>12. Changes to this policy</h2>
   <p>If this policy changes, we will post the changes and the effective date on this page and in the App's announcements at least 7 days in advance (30 days for changes that are unfavorable to you). If the App starts handling new information, we will update this page before the App update.</p>
   <p>This English version is provided for convenience. If it differs from the Korean version, the Korean version prevails.</p>
+
+  <p>Additional notice posted December 29, 2026 — Section 1 describes our plans to expand usage statistics and analyze purchases and subscriptions. We will announce the specific data and effective date before we start collecting the additional information.</p>
 
   <p>Changes (effective December 31, 2026): added ads (Google AdMob) and the tracking permission, subscriptions, AI search including search text translation on Android (OpenAI), face detection tool diagnostics on Android, and the recovery period for deleted server backups (up to 7 days) to sections 1, 2, 4, 5, 6, 7, and 8. Corrected the statement in section 6 that the App does not use ad SDKs or tracking.</p>
 
